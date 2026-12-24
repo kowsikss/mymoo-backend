@@ -138,6 +138,7 @@ module.exports = (io) => {
           treatmentDate,
           feedType,
           feedAmountKg,
+          muzzleEnrollment,
 
           // ✅ R2 URLs or string fields
           front,
@@ -224,6 +225,7 @@ module.exports = (io) => {
         treatmentDate,
         feedType,
         feedAmountKg,
+        muzzleEnrollment,
 
         // ✅ SAVE uploaded files or fallback to provided URLs
         frontImage: frontImageFile || front || null,
