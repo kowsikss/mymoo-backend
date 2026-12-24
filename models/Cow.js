@@ -39,21 +39,6 @@
 //     // Feed
 //     feedType:           { type: String },
 //     feedAmountKg:       { type: Number },
-    muzzleEnrollment: {
-      type: new mongoose.Schema(
-        {
-          scanId: { type: String },
-          detectionConfidence: { type: Number },
-          quality: { type: String },
-          qualityConfidence: { type: Number },
-          isViable: { type: Boolean },
-          filename: { type: String },
-          enrolledAt: { type: Date, default: Date.now },
-        },
-        { _id: false }
-      ),
-      default: undefined,
-    },
 //   },
 //   { timestamps: true }
 // );
@@ -91,6 +76,23 @@ const cowSchema = new mongoose.Schema(
     // ✅ new fields for mortality tracking
     dateOfDeath:        { type: String, default: null },
     causeOfDeath:       { type: String, default: null },
+
+    // BovineID muzzle enrollment metadata
+    muzzleEnrollment: {
+      type: new mongoose.Schema(
+        {
+          scanId: { type: String },
+          detectionConfidence: { type: Number },
+          quality: { type: String },
+          qualityConfidence: { type: Number },
+          isViable: { type: Boolean },
+          filename: { type: String },
+          enrolledAt: { type: Date, default: Date.now },
+        },
+        { _id: false }
+      ),
+      default: undefined,
+    },
   },
   { timestamps: true }
 );
